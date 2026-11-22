@@ -33,7 +33,7 @@ public final class BloodLossEffect extends MobEffect {
             return;
         }
 
-        Holder<MobEffect> effect = EffectRegistry.BLOOD_LOSS;
+        Holder<MobEffect> effect = EffectRegistry.bloodLoss();
         MobEffectInstance current = target.getEffect(effect);
         int stacks = current == null ? 1 : current.getAmplifier() + 2;
 
