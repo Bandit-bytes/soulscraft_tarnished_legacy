@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.2
+
+### Fixes
+- Fixed a crash ("Unregistered holder ... blood_loss") when an entity with Blood Loss build-up was saved or had the effect expire, e.g. alongside Relics. Blood Loss stacks also now carry over correctly after an entity is reloaded.
+
 ## 1.3.1
 
 ### Fixes
