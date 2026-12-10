@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3
+
+### Fixes
+- **Better Combat:** switched the Nagakiba, Night's Cavalry Glaive, and Golden Halberd to Better Combat's built-in `katana`, `glaive`, and `halberd` parent presets so the polearms use their proper animations, sounds, and reach instead of inline mace attributes.
+
 ## 1.3.2
 
 ### Fixes
