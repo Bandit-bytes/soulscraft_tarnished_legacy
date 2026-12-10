@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.3
+
+### Fixes
+- **Better Combat:** fixed the Nagakiba, Night's Cavalry Glaive, and Golden Halberd failing to hit or deal damage on 1.20.1 by switching them from inline 1.21.1 attributes to Better Combat's built-in `katana`, `glaive`, and `halberd` parent presets.
+
 ## 1.3.1
 
 First release for **Minecraft 1.20.1** (Fabric and Forge), with all the armor, weapons, shields, set bonuses and advancements from 1.3.0 on 1.21.1.
