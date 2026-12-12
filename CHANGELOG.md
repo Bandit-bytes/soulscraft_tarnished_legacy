@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0
+
+### New
+- **Black Knife Armor:** full animated set with +15% movement speed, stealth Invisibility while crouching, and Shadow Ambush bonus damage from stealth.
+- **Black Knife:** curved dagger that can sap max health and inflict Wither, with a right-click **Blade of Death** crimson wave skill.
+- **Malenia's Armor:** full animated set with +10% attack speed and rally health recovery on melee hits after taking damage.
+- **Hand of Malenia:** long katana that builds up Blood Loss, with a right-click **Waterfowl Dance** 3-burst slash flurry.
+- **Saw Cleaver:** animated transforming trick weapon that toggles on right-click between its swift serrated form (Blood Loss + Speed) and its extended cleaver form (higher damage, sweeping cleave, and +1.25 reach on Forge).
+- **New Relics:** **Black Knifeprint** (Nether Fortress bridges and Stronghold libraries) and **Unalloyed Gold Needle** (Jungle Temples and Bastion Remnants) for crafting the new sets and weapons.
+- **Better Combat** profiles, crafting recipes, recipe unlocks, death messages, and advancement support for all new gear.
+
 ## 1.3.3
 
 ### Fixes

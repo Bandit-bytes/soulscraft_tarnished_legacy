@@ -8,6 +8,12 @@ architectury {
     forge()
 }
 
+loom {
+    forge {
+        mixinConfig "soulscraft_tarnished_legacy.forge.mixins.json"
+    }
+}
+
 configurations {
     common {
         canBeResolved = true

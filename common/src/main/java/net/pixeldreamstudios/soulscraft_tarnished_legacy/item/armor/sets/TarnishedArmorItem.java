@@ -115,6 +115,10 @@ public class TarnishedArmorItem extends ArmorItem implements GeoItem {
 
     protected void onBlockedAttack(Player player, DamageSource source, float amount) {}
 
+    protected void onDamaged(Player player, DamageSource source, float amount) {}
+
+    protected void onAttackTarget(Player player, LivingEntity target, DamageSource source, float amount) {}
+
     public static void tickPlayer(Player player) {
         TarnishedArmorItem activeSet = getFullSet(player);
         String activeId = activeSet == null ? null : activeSet.setId;
@@ -144,6 +148,20 @@ public class TarnishedArmorItem extends ArmorItem implements GeoItem {
         TarnishedArmorItem activeSet = getFullSet(player);
         if (activeSet != null) {
             activeSet.onBlockedAttack(player, source, amount);
+        }
+    }
+
+    public static void onPlayerDamaged(Player player, DamageSource source, float amount) {
+        TarnishedArmorItem activeSet = getFullSet(player);
+        if (activeSet != null) {
+            activeSet.onDamaged(player, source, amount);
+        }
+    }
+
+    public static void onPlayerAttacked(Player player, LivingEntity target, DamageSource source, float amount) {
+        TarnishedArmorItem activeSet = getFullSet(player);
+        if (activeSet != null) {
+            activeSet.onAttackTarget(player, target, source, amount);
         }
     }
 

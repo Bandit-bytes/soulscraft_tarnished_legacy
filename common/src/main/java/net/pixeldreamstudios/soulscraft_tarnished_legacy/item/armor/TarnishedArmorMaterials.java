@@ -19,7 +19,9 @@ public enum TarnishedArmorMaterials implements ArmorMaterial {
     CRUCIBLE_TREE(39, 4, 7, 9, 4, 15, 3.5F, 0.20F, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.GOLD_INGOT),
     TREE_SENTINEL(41, 4, 7, 9, 4, 14, 3.0F, 0.20F, SoundEvents.ARMOR_EQUIP_GOLD, () -> Items.GOLD_INGOT),
     MALIKETH(45, 4, 7, 9, 4, 18, 4.0F, 0.25F, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.NETHERITE_INGOT),
-    RADAHN(48, 4, 7, 10, 4, 14, 4.0F, 0.30F, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.GOLD_INGOT);
+    RADAHN(48, 4, 7, 10, 4, 14, 4.0F, 0.30F, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.GOLD_INGOT),
+    BLACK_KNIFE(36, 3, 6, 8, 3, 16, 2.5F, 0.10F, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.IRON_INGOT),
+    MALENIA(42, 4, 7, 9, 4, 18, 3.5F, 0.20F, SoundEvents.ARMOR_EQUIP_GOLD, () -> Items.GOLD_INGOT);
 
     /**
      * Vanilla's armor layer still binds textures/models/armor/{name}_layer_N.png before GeckoLib renders, so every

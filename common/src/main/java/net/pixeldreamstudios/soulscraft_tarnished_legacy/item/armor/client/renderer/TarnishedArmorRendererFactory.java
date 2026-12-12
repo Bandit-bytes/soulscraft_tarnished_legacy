@@ -17,6 +17,8 @@ public final class TarnishedArmorRendererFactory {
             case "tree_sentinel" -> new TreeSentinelArmorRenderer();
             case "maliketh" -> new MalikethArmorRenderer();
             case "radahn" -> new RadahnArmorRenderer();
+            case "black_knife" -> new BlackKnifeArmorRenderer();
+            case "malenia" -> new MaleniaArmorRenderer();
             default -> throw new IllegalArgumentException("Unknown Tarnished Legacy armor set: " + setId);
         };
     }
@@ -31,6 +33,8 @@ public final class TarnishedArmorRendererFactory {
             case "tree_sentinel" -> "tree_sentinel";
             case "maliketh" -> "maliketh_armor";
             case "radahn" -> "radahn_armor";
+            case "black_knife" -> "black_knife_armor";
+            case "malenia" -> "malenia_armor";
             default -> throw new IllegalArgumentException("Unknown Tarnished Legacy armor set: " + setId);
         };
         return SoulsCraftTarnishedLegacy.resource("textures/armor/" + path + ".png");

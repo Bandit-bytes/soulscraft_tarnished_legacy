@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.pixeldreamstudios.soulscraft_tarnished_legacy.forge.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [
+    "ItemInHandRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

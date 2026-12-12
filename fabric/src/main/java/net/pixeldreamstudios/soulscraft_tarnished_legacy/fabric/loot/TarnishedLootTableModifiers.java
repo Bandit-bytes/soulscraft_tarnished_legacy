@@ -23,7 +23,11 @@ public final class TarnishedLootTableModifiers {
             Map.entry(BuiltInLootTables.END_CITY_TREASURE, injection("destined_death_fragment")),
             Map.entry(BuiltInLootTables.ANCIENT_CITY_ICE_BOX, injection("destined_death_fragment")),
             Map.entry(BuiltInLootTables.ABANDONED_MINESHAFT, injection("fallingstar_remnant")),
-            Map.entry(EntityType.GHAST.getDefaultLootTable(), injection("soul_in_a_bottle"))
+            Map.entry(EntityType.GHAST.getDefaultLootTable(), injection("soul_in_a_bottle")),
+            Map.entry(BuiltInLootTables.NETHER_BRIDGE, injection("black_knife_print")),
+            Map.entry(BuiltInLootTables.STRONGHOLD_LIBRARY, injection("black_knife_print")),
+            Map.entry(BuiltInLootTables.JUNGLE_TEMPLE, injection("unalloyed_needle")),
+            Map.entry(BuiltInLootTables.BASTION_OTHER, injection("unalloyed_needle"))
     );
 
     private TarnishedLootTableModifiers() {

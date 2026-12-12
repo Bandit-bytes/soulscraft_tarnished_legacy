@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "MRM",
+    "M M",
+    "MSM"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "soulscraft_tarnished_legacy:black_knife_print"
+    },
+    "S": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "result": {
+    "item": "soulscraft_tarnished_legacy:black_knife_leggings",
+    "count": 1
+  }
+}

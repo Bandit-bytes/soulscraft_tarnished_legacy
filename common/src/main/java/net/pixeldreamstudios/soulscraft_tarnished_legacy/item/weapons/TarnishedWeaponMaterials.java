@@ -38,6 +38,18 @@ public final class TarnishedWeaponMaterials implements Tier {
             2200, 9.0F, 6.0F, 12, NETHERITE_LEVEL,
             () -> Ingredient.of(Items.GOLD_INGOT));
 
+    public static final Tier BLACK_KNIFE_TIER = new TarnishedWeaponMaterials(
+            1750, 11.0F, 4.0F, 18, NETHERITE_LEVEL,
+            () -> Ingredient.of(Items.NETHERITE_SCRAP));
+
+    public static final Tier MALENIA_TIER = new TarnishedWeaponMaterials(
+            2100, 11.0F, 5.5F, 18, NETHERITE_LEVEL,
+            () -> Ingredient.of(Items.GOLD_INGOT));
+
+    public static final Tier BEASTHUNTER_SAIF_TIER = new TarnishedWeaponMaterials(
+            1850, 10.0F, 4.5F, 16, NETHERITE_LEVEL,
+            () -> Ingredient.of(Items.IRON_INGOT));
+
     private final int uses;
     private final float speed;
     private final float damage;

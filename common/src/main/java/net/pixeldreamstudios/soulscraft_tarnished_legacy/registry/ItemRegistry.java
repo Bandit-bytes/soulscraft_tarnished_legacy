@@ -344,6 +344,78 @@ public final class ItemRegistry {
                     )
             );
 
+    public static final RegistrySupplier<Item> BLACK_KNIFE_HELMET =
+            ITEMS.register(
+                    "black_knife_helmet",
+                    () -> new BlackKnifeArmorItem(
+                            ArmorItem.Type.HELMET,
+                            armorProperties(ArmorItem.Type.HELMET, 36, Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> BLACK_KNIFE_CHESTPLATE =
+            ITEMS.register(
+                    "black_knife_chestplate",
+                    () -> new BlackKnifeArmorItem(
+                            ArmorItem.Type.CHESTPLATE,
+                            armorProperties(ArmorItem.Type.CHESTPLATE, 36, Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> BLACK_KNIFE_LEGGINGS =
+            ITEMS.register(
+                    "black_knife_leggings",
+                    () -> new BlackKnifeArmorItem(
+                            ArmorItem.Type.LEGGINGS,
+                            armorProperties(ArmorItem.Type.LEGGINGS, 36, Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> BLACK_KNIFE_BOOTS =
+            ITEMS.register(
+                    "black_knife_boots",
+                    () -> new BlackKnifeArmorItem(
+                            ArmorItem.Type.BOOTS,
+                            armorProperties(ArmorItem.Type.BOOTS, 36, Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> MALENIA_HELMET =
+            ITEMS.register(
+                    "malenia_helmet",
+                    () -> new MaleniaArmorItem(
+                            ArmorItem.Type.HELMET,
+                            armorProperties(ArmorItem.Type.HELMET, 42, Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> MALENIA_CHESTPLATE =
+            ITEMS.register(
+                    "malenia_chestplate",
+                    () -> new MaleniaArmorItem(
+                            ArmorItem.Type.CHESTPLATE,
+                            armorProperties(ArmorItem.Type.CHESTPLATE, 42, Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> MALENIA_LEGGINGS =
+            ITEMS.register(
+                    "malenia_leggings",
+                    () -> new MaleniaArmorItem(
+                            ArmorItem.Type.LEGGINGS,
+                            armorProperties(ArmorItem.Type.LEGGINGS, 42, Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> MALENIA_BOOTS =
+            ITEMS.register(
+                    "malenia_boots",
+                    () -> new MaleniaArmorItem(
+                            ArmorItem.Type.BOOTS,
+                            armorProperties(ArmorItem.Type.BOOTS, 42, Rarity.EPIC)
+                    )
+            );
+
     public static final RegistrySupplier<Item> NIGHT_CAVALRY_INSIGNIA =
             ITEMS.register(
                     "night_cavalry_insignia",
@@ -404,6 +476,24 @@ public final class ItemRegistry {
                     () -> new TarnishedRelicItem(
                             relicProperties(Rarity.EPIC),
                             "fallingstar_remnant"
+                    )
+            );
+
+    public static final RegistrySupplier<Item> BLACK_KNIFE_PRINT =
+            ITEMS.register(
+                    "black_knife_print",
+                    () -> new TarnishedRelicItem(
+                            relicProperties(Rarity.EPIC),
+                            "black_knife_print"
+                    )
+            );
+
+    public static final RegistrySupplier<Item> UNALLOYED_NEEDLE =
+            ITEMS.register(
+                    "unalloyed_needle",
+                    () -> new TarnishedRelicItem(
+                            relicProperties(Rarity.EPIC),
+                            "unalloyed_needle"
                     )
             );
 
@@ -480,6 +570,37 @@ public final class ItemRegistry {
                             TarnishedWeaponMaterials.RADAHN_TIER,
                             9,
                             -3.2F,
+                            weaponProperties(Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> BLACK_KNIFE =
+            ITEMS.register(
+                    "black_knife",
+                    () -> new BlackKnifeItem(
+                            TarnishedWeaponMaterials.BLACK_KNIFE_TIER,
+                            3,
+                            -1.6F,
+                            weaponProperties(Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> HAND_OF_MALENIA =
+            ITEMS.register(
+                    "hand_of_malenia",
+                    () -> new HandOfMaleniaItem(
+                            TarnishedWeaponMaterials.MALENIA_TIER,
+                            6,
+                            -2.2F,
+                            weaponProperties(Rarity.EPIC)
+                    )
+            );
+
+    public static final RegistrySupplier<Item> BEASTHUNTER_SAIF =
+            ITEMS.register(
+                    "beasthunter_saif",
+                    () -> new BeasthunterSaifItem(
+                            TarnishedWeaponMaterials.BEASTHUNTER_SAIF_TIER,
                             weaponProperties(Rarity.EPIC)
                     )
             );
