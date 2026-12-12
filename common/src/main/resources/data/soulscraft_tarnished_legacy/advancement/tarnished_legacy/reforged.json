@@ -183,6 +183,48 @@
           }
         }
       }
+    },
+    "black_knife": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": "soulscraft_tarnished_legacy:black_knife_helmet"
+            },
+            "chest": {
+              "items": "soulscraft_tarnished_legacy:black_knife_chestplate"
+            },
+            "legs": {
+              "items": "soulscraft_tarnished_legacy:black_knife_leggings"
+            },
+            "feet": {
+              "items": "soulscraft_tarnished_legacy:black_knife_boots"
+            }
+          }
+        }
+      }
+    },
+    "malenia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "player": {
+          "equipment": {
+            "head": {
+              "items": "soulscraft_tarnished_legacy:malenia_helmet"
+            },
+            "chest": {
+              "items": "soulscraft_tarnished_legacy:malenia_chestplate"
+            },
+            "legs": {
+              "items": "soulscraft_tarnished_legacy:malenia_leggings"
+            },
+            "feet": {
+              "items": "soulscraft_tarnished_legacy:malenia_boots"
+            }
+          }
+        }
+      }
     }
   },
   "requirements": [
@@ -194,7 +236,9 @@
       "crucible_tree",
       "tree_sentinel",
       "maliketh",
-      "radahn"
+      "radahn",
+      "black_knife",
+      "malenia"
     ]
   ]
 }

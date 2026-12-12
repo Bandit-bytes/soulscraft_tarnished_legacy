@@ -15,6 +15,8 @@ public final class TarnishedArmorRendererFactory {
             case "tree_sentinel" -> new TreeSentinelArmorRenderer();
             case "maliketh" -> new MalikethArmorRenderer();
             case "radahn" -> new RadahnArmorRenderer();
+            case "black_knife" -> new BlackKnifeArmorRenderer();
+            case "malenia" -> new MaleniaArmorRenderer();
             default -> throw new IllegalArgumentException("Unknown Tarnished Legacy armor set: " + setId);
         };
     }

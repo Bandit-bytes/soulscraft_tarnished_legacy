@@ -2,6 +2,8 @@
   "replace": false,
   "values": [
     "soulscraft_tarnished_legacy:gravity_crash",
-    "soulscraft_tarnished_legacy:starscourge_light"
+    "soulscraft_tarnished_legacy:starscourge_light",
+    "soulscraft_tarnished_legacy:blade_of_death",
+    "soulscraft_tarnished_legacy:waterfowl_dance"
   ]
 }

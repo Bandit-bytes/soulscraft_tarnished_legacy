@@ -11,6 +11,8 @@ public final class TarnishedDamageTypes {
     public static final ResourceKey<DamageType> BLOOD_LOSS = key("blood_loss");
     public static final ResourceKey<DamageType> GRAVITY_CRASH = key("gravity_crash");
     public static final ResourceKey<DamageType> STARSCOURGE_LIGHT = key("starscourge_light");
+    public static final ResourceKey<DamageType> BLADE_OF_DEATH = key("blade_of_death");
+    public static final ResourceKey<DamageType> WATERFOWL_DANCE = key("waterfowl_dance");
 
     private TarnishedDamageTypes() {}
 
