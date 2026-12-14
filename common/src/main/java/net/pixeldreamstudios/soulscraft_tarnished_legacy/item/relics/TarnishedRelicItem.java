@@ -6,6 +6,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
+import net.pixeldreamstudios.soulscraft_tarnished_legacy.config.TarnishedConfig;
 
 public final class TarnishedRelicItem extends Item {
     private final String relicId;
@@ -21,8 +22,12 @@ public final class TarnishedRelicItem extends Item {
     }
 
     public boolean hasCraftingRemainingItem(ItemStack stack) {
-        return stack.isDamageableItem()
-                && stack.getDamageValue() < stack.getMaxDamage();
+        int maxUses = TarnishedConfig.get().relicUsesPerItem();
+        if (maxUses <= 1 || !stack.isDamageableItem()) {
+            return false;
+        }
+        int effectiveMax = Math.min(stack.getMaxDamage(), maxUses);
+        return stack.getDamageValue() + 1 < effectiveMax;
     }
 
     public ItemStack getCraftingRemainingItem(ItemStack stack) {
@@ -30,19 +35,20 @@ public final class TarnishedRelicItem extends Item {
     }
 
     private ItemStack damagedCraftingRemainder(ItemStack stack) {
-        if (!stack.isDamageableItem()) {
+        int maxUses = TarnishedConfig.get().relicUsesPerItem();
+        if (maxUses <= 1 || !stack.isDamageableItem()) {
             return ItemStack.EMPTY;
         }
 
+        int effectiveMax = Math.min(stack.getMaxDamage(), maxUses);
         int nextDamage = stack.getDamageValue() + 1;
-        if (nextDamage >= stack.getMaxDamage()) {
+        if (nextDamage >= effectiveMax) {
             return ItemStack.EMPTY;
         }
 
         ItemStack remainder = stack.copy();
         remainder.setCount(1);
         remainder.setDamageValue(nextDamage);
-
         return remainder;
     }
 
@@ -54,6 +60,21 @@ public final class TarnishedRelicItem extends Item {
         tooltip.add(Component.translatable(translationKey("lore.2"))
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
         tooltip.add(Component.empty());
+
+        int maxUses = TarnishedConfig.get().relicUsesPerItem();
+        if (maxUses <= 1) {
+            tooltip.add(Component.translatable("tooltip.soulscraft_tarnished_legacy.relic_single_use")
+                    .withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            int effectiveMax = stack.isDamageableItem() ? Math.min(stack.getMaxDamage(), maxUses) : maxUses;
+            int remaining = Math.max(1, effectiveMax - stack.getDamageValue());
+            tooltip.add(Component.translatable(
+                    "tooltip.soulscraft_tarnished_legacy.relic_uses",
+                    remaining,
+                    effectiveMax
+            ).withStyle(ChatFormatting.GOLD));
+        }
+
         tooltip.add(Component.translatable(
                 "tooltip.soulscraft_tarnished_legacy.recovered_from",
                 Component.translatable(translationKey("source"))

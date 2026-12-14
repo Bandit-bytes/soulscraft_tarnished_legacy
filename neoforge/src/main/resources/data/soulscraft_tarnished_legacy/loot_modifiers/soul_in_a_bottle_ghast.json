@@ -6,5 +6,5 @@
       "loot_table_id": "minecraft:entities/ghast"
     }
   ],
-  "table": "soulscraft_tarnished_legacy:injections/soul_in_a_bottle"
+  "table": "soulscraft_tarnished_legacy:injections/soul_in_a_bottle_ghast"
 }
