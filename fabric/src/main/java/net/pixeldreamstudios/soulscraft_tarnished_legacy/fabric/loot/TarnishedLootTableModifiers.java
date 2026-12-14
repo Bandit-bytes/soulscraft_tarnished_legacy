@@ -1,5 +1,6 @@
 package net.pixeldreamstudios.soulscraft_tarnished_legacy.fabric.loot;
 
+import java.util.List;
 import java.util.Map;
 import net.fabricmc.fabric.api.loot.v2.LootTableEvents;
 import net.minecraft.resources.ResourceLocation;
@@ -11,23 +12,28 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.pixeldreamstudios.soulscraft_tarnished_legacy.SoulsCraftTarnishedLegacy;
 
 public final class TarnishedLootTableModifiers {
-    private static final Map<ResourceLocation, ResourceLocation> INJECTIONS = Map.ofEntries(
-            Map.entry(BuiltInLootTables.RUINED_PORTAL, injection("night_cavalry_insignia")),
-            Map.entry(BuiltInLootTables.PILLAGER_OUTPOST, injection("night_cavalry_insignia")),
-            Map.entry(BuiltInLootTables.WOODLAND_MANSION, injection("royal_wolf_shard")),
-            Map.entry(BuiltInLootTables.ANCIENT_CITY, injection("royal_wolf_shard")),
-            Map.entry(BuiltInLootTables.STRONGHOLD_CORRIDOR, injection("crucible_scale")),
-            Map.entry(BuiltInLootTables.STRONGHOLD_CROSSING, injection("crucible_scale")),
-            Map.entry(BuiltInLootTables.BASTION_TREASURE, injection("erdtree_crest")),
-            Map.entry(BuiltInLootTables.DESERT_PYRAMID, injection("erdtree_crest")),
-            Map.entry(BuiltInLootTables.END_CITY_TREASURE, injection("destined_death_fragment")),
-            Map.entry(BuiltInLootTables.ANCIENT_CITY_ICE_BOX, injection("destined_death_fragment")),
-            Map.entry(BuiltInLootTables.ABANDONED_MINESHAFT, injection("fallingstar_remnant")),
-            Map.entry(EntityType.GHAST.getDefaultLootTable(), injection("soul_in_a_bottle")),
-            Map.entry(BuiltInLootTables.NETHER_BRIDGE, injection("black_knife_print")),
-            Map.entry(BuiltInLootTables.STRONGHOLD_LIBRARY, injection("black_knife_print")),
-            Map.entry(BuiltInLootTables.JUNGLE_TEMPLE, injection("unalloyed_needle")),
-            Map.entry(BuiltInLootTables.BASTION_OTHER, injection("unalloyed_needle"))
+    private static final Map<ResourceLocation, List<ResourceLocation>> INJECTIONS = Map.ofEntries(
+            Map.entry(BuiltInLootTables.RUINED_PORTAL, List.of(injection("night_cavalry_ruined_portal"))),
+            Map.entry(BuiltInLootTables.PILLAGER_OUTPOST, List.of(injection("night_cavalry_outpost"))),
+            Map.entry(EntityType.GHAST.getDefaultLootTable(), List.of(injection("soul_in_a_bottle_ghast"))),
+            Map.entry(BuiltInLootTables.WOODLAND_MANSION, List.of(injection("royal_wolf_mansion"))),
+            Map.entry(BuiltInLootTables.ANCIENT_CITY, List.of(injection("royal_wolf_ancient_city"))),
+            Map.entry(BuiltInLootTables.STRONGHOLD_CORRIDOR, List.of(injection("crucible_stronghold"))),
+            Map.entry(BuiltInLootTables.STRONGHOLD_CROSSING, List.of(injection("crucible_stronghold"))),
+            Map.entry(BuiltInLootTables.NETHER_BRIDGE, List.of(injection("black_knife_nether_bridge"))),
+            Map.entry(BuiltInLootTables.STRONGHOLD_LIBRARY, List.of(injection("black_knife_stronghold_library"))),
+            Map.entry(BuiltInLootTables.DESERT_PYRAMID, List.of(injection("erdtree_pyramid"))),
+            Map.entry(BuiltInLootTables.BASTION_TREASURE, List.of(
+                    injection("erdtree_bastion"),
+                    injection("fallingstar_bastion_treasure")
+            )),
+            Map.entry(BuiltInLootTables.JUNGLE_TEMPLE, List.of(injection("unalloyed_needle_jungle_temple"))),
+            Map.entry(BuiltInLootTables.BASTION_OTHER, List.of(injection("unalloyed_needle_bastion_other"))),
+            Map.entry(BuiltInLootTables.END_CITY_TREASURE, List.of(
+                    injection("destined_death_end_city"),
+                    injection("fallingstar_end_city")
+            )),
+            Map.entry(BuiltInLootTables.ANCIENT_CITY_ICE_BOX, List.of(injection("destined_death_ice_box")))
     );
 
     private TarnishedLootTableModifiers() {
@@ -39,18 +45,20 @@ public final class TarnishedLootTableModifiers {
                 return;
             }
 
-            ResourceLocation injection = INJECTIONS.get(id);
-            if (injection != null) {
-                tableBuilder.withPool(
-                        LootPool.lootPool()
-                                .setRolls(ConstantValue.exactly(1.0F))
-                                .add(LootTableReference.lootTableReference(injection))
-                );
+            List<ResourceLocation> injections = INJECTIONS.get(id);
+            if (injections != null) {
+                for (ResourceLocation injection : injections) {
+                    tableBuilder.withPool(
+                            LootPool.lootPool()
+                                    .setRolls(ConstantValue.exactly(1.0F))
+                                    .add(LootTableReference.lootTableReference(injection))
+                    );
+                }
             }
         });
     }
 
-    private static ResourceLocation injection(String relicId) {
-        return SoulsCraftTarnishedLegacy.resource("injections/" + relicId);
+    private static ResourceLocation injection(String injectionId) {
+        return SoulsCraftTarnishedLegacy.resource("injections/" + injectionId);
     }
 }

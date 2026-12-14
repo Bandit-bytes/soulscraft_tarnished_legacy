@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1
+
+### Changes
+- **Config (`config/soulscraft_tarnished_legacy.json`):** added `relicUsesPerItem` (default `1`, configurable `1–4`) and `relicLootChanceMultiplier` (default `1.0`, configurable `0.0–5.0`).
+- **Relics:** now single-use by default (stackable up to 16, consumed on crafting); setting `relicUsesPerItem` to `2–4` restores multi-use durability bars.
+- **Loot Rebalance:** significantly reduced relic drop chances across structures and Ghasts, removed bonus rolls, required player kills for Soul in a Bottle, and moved Radahn's **Fallingstar Remnant** from Abandoned Mineshafts to End Cities and Bastion Treasure rooms.
+
 ## 1.4.0
 
 ### New

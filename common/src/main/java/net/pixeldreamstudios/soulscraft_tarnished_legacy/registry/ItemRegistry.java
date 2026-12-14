@@ -7,6 +7,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.pixeldreamstudios.soulscraft_tarnished_legacy.SoulsCraftTarnishedLegacy;
+import net.pixeldreamstudios.soulscraft_tarnished_legacy.config.TarnishedConfig;
 import net.pixeldreamstudios.soulscraft_tarnished_legacy.item.armor.TarnishedArmorMaterials;
 import net.pixeldreamstudios.soulscraft_tarnished_legacy.item.armor.sets.*;
 import net.pixeldreamstudios.soulscraft_tarnished_legacy.item.relics.TarnishedRelicItem;
@@ -50,10 +51,11 @@ public final class ItemRegistry {
     }
 
     private static Item.Properties relicProperties(Rarity rarity) {
-        return new Item.Properties()
-                .durability(4)
+        int uses = TarnishedConfig.get().relicUsesPerItem();
+        Item.Properties props = new Item.Properties()
                 .rarity(rarity)
                 .arch$tab(TabRegistry.TARNISHED_LEGACY_TAB);
+        return uses > 1 ? props.durability(uses) : props.stacksTo(16);
     }
 
     public static final RegistrySupplier<Item> NIGHT_RIDER_HELMET =
