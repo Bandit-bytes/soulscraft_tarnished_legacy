@@ -105,7 +105,7 @@ Download the mod from **[CurseForge](https://www.curseforge.com/minecraft/mc-mod
 | Minecraft | Loaders | Java | Status |
 |---|---|---|---|
 | **1.21.1** | Fabric, NeoForge | 21 | Release |
-| **1.20.1** | Fabric, Forge | 17 | Beta |
+| **1.20.1** | Fabric, Forge | 17 | Release |
 
 Both versions have the same armor, weapons, shields, set bonuses and advancements. On 1.20.1, Radahn's Gravity Crash uses the explosion sound because the mace sounds don't exist in that version.
 

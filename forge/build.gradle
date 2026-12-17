@@ -64,7 +64,7 @@ publishMods {
     displayName = "soulscraft-tarnished-legacy-forge-${project.version}"
     version = project.version.toString()
     changelog = rootProject.releaseChangelog()
-    type = BETA
+    type = STABLE
     modLoaders.add("forge")
     dryRun = providers.gradleProperty("curseforge_token").getOrNull() == null || providers.gradleProperty("publishDryRun").isPresent()
 
