@@ -32,7 +32,7 @@ public final class ItemRegistry {
             Rarity rarity
     ) {
         return new Item.Properties()
-                .durability(type.getDurability(durabilityMultiplier))
+                .durability(Math.max(1, (int) Math.round(type.getDurability(durabilityMultiplier) * TarnishedConfig.get().armorDurabilityMultiplier())))
                 .stacksTo(1)
                 .rarity(rarity)
                 .arch$tab(TabRegistry.TARNISHED_LEGACY_TAB);
@@ -58,8 +58,9 @@ public final class ItemRegistry {
     }
 
     private static Item.Properties shieldProperties(int durability, Rarity rarity) {
+        int scaled = Math.max(1, (int) Math.round(durability * TarnishedConfig.get().weaponDurabilityMultiplier()));
         return new Item.Properties()
-                .durability(durability)
+                .durability(scaled)
                 .stacksTo(1)
                 .rarity(rarity)
                 .arch$tab(TabRegistry.TARNISHED_LEGACY_TAB);

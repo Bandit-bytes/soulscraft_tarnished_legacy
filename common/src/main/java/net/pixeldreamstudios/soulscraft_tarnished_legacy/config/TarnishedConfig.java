@@ -2,7 +2,10 @@ package net.pixeldreamstudios.soulscraft_tarnished_legacy.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import dev.architectury.platform.Platform;
 import java.io.IOException;
 import java.io.Reader;
@@ -26,14 +29,30 @@ public final class TarnishedConfig {
     public static final double MIN_LOOT_MULTIPLIER = 0.0D;
     public static final double MAX_LOOT_MULTIPLIER = 5.0D;
 
+    public static final double DEFAULT_DURABILITY_MULTIPLIER = 1.0D;
+    public static final double MIN_DURABILITY_MULTIPLIER = 0.25D;
+    public static final double MAX_DURABILITY_MULTIPLIER = 5.0D;
+
     private static volatile TarnishedConfig instance;
 
     private final int relicUsesPerItem;
     private final double relicLootChanceMultiplier;
+    private final double armorDurabilityMultiplier;
+    private final double weaponDurabilityMultiplier;
 
-    private TarnishedConfig(int relicUsesPerItem, double relicLootChanceMultiplier) {
+    private TarnishedConfig(
+            int relicUsesPerItem,
+            double relicLootChanceMultiplier,
+            double armorDurabilityMultiplier,
+            double weaponDurabilityMultiplier
+    ) {
         this.relicUsesPerItem = clampInt(relicUsesPerItem, MIN_RELIC_USES, MAX_RELIC_USES);
-        this.relicLootChanceMultiplier = clampDouble(relicLootChanceMultiplier, MIN_LOOT_MULTIPLIER, MAX_LOOT_MULTIPLIER);
+        this.relicLootChanceMultiplier = clampDouble(
+                relicLootChanceMultiplier, MIN_LOOT_MULTIPLIER, MAX_LOOT_MULTIPLIER, DEFAULT_LOOT_MULTIPLIER);
+        this.armorDurabilityMultiplier = clampDouble(
+                armorDurabilityMultiplier, MIN_DURABILITY_MULTIPLIER, MAX_DURABILITY_MULTIPLIER, DEFAULT_DURABILITY_MULTIPLIER);
+        this.weaponDurabilityMultiplier = clampDouble(
+                weaponDurabilityMultiplier, MIN_DURABILITY_MULTIPLIER, MAX_DURABILITY_MULTIPLIER, DEFAULT_DURABILITY_MULTIPLIER);
     }
 
     public int relicUsesPerItem() {
@@ -42,6 +61,14 @@ public final class TarnishedConfig {
 
     public double relicLootChanceMultiplier() {
         return this.relicLootChanceMultiplier;
+    }
+
+    public double armorDurabilityMultiplier() {
+        return this.armorDurabilityMultiplier;
+    }
+
+    public double weaponDurabilityMultiplier() {
+        return this.weaponDurabilityMultiplier;
     }
 
     public static TarnishedConfig get() {
@@ -59,23 +86,54 @@ public final class TarnishedConfig {
 
         if (!shouldWrite) {
             try (Reader reader = Files.newBufferedReader(path)) {
-                RawConfig parsed = GSON.fromJson(reader, RawConfig.class);
-                if (parsed != null) {
-                    raw = parsed;
+                JsonElement parsed = JsonParser.parseReader(reader);
+                if (parsed != null && parsed.isJsonObject()) {
+                    JsonObject obj = parsed.getAsJsonObject();
+                    if (obj.has("relicUsesPerItem")) {
+                        raw.relicUsesPerItem = obj.get("relicUsesPerItem").getAsInt();
+                    } else {
+                        shouldWrite = true;
+                    }
+                    if (obj.has("relicLootChanceMultiplier")) {
+                        raw.relicLootChanceMultiplier = obj.get("relicLootChanceMultiplier").getAsDouble();
+                    } else {
+                        shouldWrite = true;
+                    }
+                    if (obj.has("armorDurabilityMultiplier")) {
+                        raw.armorDurabilityMultiplier = obj.get("armorDurabilityMultiplier").getAsDouble();
+                    } else {
+                        shouldWrite = true;
+                    }
+                    if (obj.has("weaponDurabilityMultiplier")) {
+                        raw.weaponDurabilityMultiplier = obj.get("weaponDurabilityMultiplier").getAsDouble();
+                    } else {
+                        shouldWrite = true;
+                    }
                 } else {
                     shouldWrite = true;
                 }
-            } catch (IOException | JsonParseException e) {
+            } catch (IOException | JsonParseException | UnsupportedOperationException | NumberFormatException e) {
                 LOGGER.warn("Failed to read {}, falling back to defaults: {}", path, e.getMessage());
                 shouldWrite = true;
             }
         }
 
         int clampedUses = clampInt(raw.relicUsesPerItem, MIN_RELIC_USES, MAX_RELIC_USES);
-        double clampedMult = clampDouble(raw.relicLootChanceMultiplier, MIN_LOOT_MULTIPLIER, MAX_LOOT_MULTIPLIER);
-        if (clampedUses != raw.relicUsesPerItem || clampedMult != raw.relicLootChanceMultiplier) {
+        double clampedLoot = clampDouble(
+                raw.relicLootChanceMultiplier, MIN_LOOT_MULTIPLIER, MAX_LOOT_MULTIPLIER, DEFAULT_LOOT_MULTIPLIER);
+        double clampedArmorDur = clampDouble(
+                raw.armorDurabilityMultiplier, MIN_DURABILITY_MULTIPLIER, MAX_DURABILITY_MULTIPLIER, DEFAULT_DURABILITY_MULTIPLIER);
+        double clampedWeaponDur = clampDouble(
+                raw.weaponDurabilityMultiplier, MIN_DURABILITY_MULTIPLIER, MAX_DURABILITY_MULTIPLIER, DEFAULT_DURABILITY_MULTIPLIER);
+
+        if (clampedUses != raw.relicUsesPerItem
+                || clampedLoot != raw.relicLootChanceMultiplier
+                || clampedArmorDur != raw.armorDurabilityMultiplier
+                || clampedWeaponDur != raw.weaponDurabilityMultiplier) {
             raw.relicUsesPerItem = clampedUses;
-            raw.relicLootChanceMultiplier = clampedMult;
+            raw.relicLootChanceMultiplier = clampedLoot;
+            raw.armorDurabilityMultiplier = clampedArmorDur;
+            raw.weaponDurabilityMultiplier = clampedWeaponDur;
             shouldWrite = true;
         }
 
@@ -83,7 +141,7 @@ public final class TarnishedConfig {
             writeDefault(path, raw);
         }
 
-        instance = new TarnishedConfig(clampedUses, clampedMult);
+        instance = new TarnishedConfig(clampedUses, clampedLoot, clampedArmorDur, clampedWeaponDur);
         return instance;
     }
 
@@ -102,9 +160,9 @@ public final class TarnishedConfig {
         return Math.max(min, Math.min(max, value));
     }
 
-    private static double clampDouble(double value, double min, double max) {
+    private static double clampDouble(double value, double min, double max, double fallback) {
         if (Double.isNaN(value) || Double.isInfinite(value)) {
-            return DEFAULT_LOOT_MULTIPLIER;
+            return fallback;
         }
         return Math.max(min, Math.min(max, value));
     }
@@ -118,5 +176,13 @@ public final class TarnishedConfig {
         String _comment_relicLootChanceMultiplier =
                 "Global multiplier for all relic chest and mob drop chances (0.0 disables drops, 1.0 = default, up to 5.0).";
         double relicLootChanceMultiplier = DEFAULT_LOOT_MULTIPLIER;
+
+        String _comment_armorDurabilityMultiplier =
+                "Global multiplier for Tarnished Legacy armor durability (0.25 to 5.0; default 1.0).";
+        double armorDurabilityMultiplier = DEFAULT_DURABILITY_MULTIPLIER;
+
+        String _comment_weaponDurabilityMultiplier =
+                "Global multiplier for Tarnished Legacy weapon and shield durability (0.25 to 5.0; default 1.0).";
+        double weaponDurabilityMultiplier = DEFAULT_DURABILITY_MULTIPLIER;
     }
 }
