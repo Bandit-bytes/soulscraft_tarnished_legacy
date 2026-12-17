@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.pixeldreamstudios.soulscraft_tarnished_legacy.config.TarnishedConfig;
 import org.jetbrains.annotations.NotNull;
 
 public final class TarnishedWeaponMaterials implements Tier {
@@ -73,7 +74,7 @@ public final class TarnishedWeaponMaterials implements Tier {
         this.repairIngredient = repairIngredient;
     }
 
-    @Override public int getUses() { return uses; }
+    @Override public int getUses() { return Math.max(1, (int) Math.round(uses * TarnishedConfig.get().weaponDurabilityMultiplier())); }
     @Override public float getSpeed() { return speed; }
     @Override public float getAttackDamageBonus() { return damage; }
     @Override public int getLevel() { return level; }

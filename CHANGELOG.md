@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.2
+
+### New
+- **Durability Config (`config/soulscraft_tarnished_legacy.json`):** added `armorDurabilityMultiplier` and `weaponDurabilityMultiplier` (default `1.0`, configurable `0.25–5.0`) so players and modpacks can scale armor, weapon, and shield durability without changing default balance.
+
 ## 1.4.1
 
 ### Changes

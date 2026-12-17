@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.pixeldreamstudios.soulscraft_tarnished_legacy.SoulsCraftTarnishedLegacy;
+import net.pixeldreamstudios.soulscraft_tarnished_legacy.config.TarnishedConfig;
 
 public enum TarnishedArmorMaterials implements ArmorMaterial {
     NIGHT_RIDER(32, 3, 6, 8, 3, 10, 2.0F, 0.10F, SoundEvents.ARMOR_EQUIP_NETHERITE, () -> Items.IRON_INGOT),
@@ -72,7 +73,7 @@ public enum TarnishedArmorMaterials implements ArmorMaterial {
             case LEGGINGS -> 15;
             case BOOTS -> 13;
         };
-        return base * multiplier;
+        return Math.max(1, (int) Math.round(base * multiplier * TarnishedConfig.get().armorDurabilityMultiplier()));
     }
 
     @Override
